@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+
+# Old PHP version (local only)
+legacy/
+
+# Node / build
+node_modules/
+dist/
+
+# Env & Vercel
+.env
+.env*.local
+.vercel/
