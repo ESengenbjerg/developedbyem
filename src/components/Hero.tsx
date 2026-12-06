@@ -1,3 +1,4 @@
+import profileImage from '../assets/profile.jpg'
 import { useDelayedVisible } from '../hooks/useDelayedVisible'
 
 export function Hero() {
@@ -9,8 +10,7 @@ export function Hero() {
       <article className="whiteBox">
         <div className="heroContainer">
           <div className={`heroCircle heroFade${imageVisible ? ' visible' : ''}`}>
-            {/* Served from public/profile.jpeg */}
-            <img src="/profile.jpeg" alt="Profile picture of me" />
+            <img src={profileImage} alt="Profile picture of me" />
           </div>
 
           <div className={`heroText heroFade${textVisible ? ' visible' : ''}`}>

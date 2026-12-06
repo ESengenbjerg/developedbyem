@@ -49,9 +49,7 @@ export const projects: Project[] = [
       improvements:
         'Accessibility and UX refinements would enhance the overall experience. Fortsatt development of multi-player mode.',
     },
-    links: {
-      website: 'https://www.example.com',
-    },
+    links: {},
   },
 
   {
