@@ -23,6 +23,7 @@ function Text({ value }: { value: Paragraphs }) {
 
 export function ProjectDetails({ project }: { project: Project }) {
   const { links } = project
+  const hasLinks = Boolean(links.website || links.github)
 
   return (
     <article className="projectDetails active">
@@ -50,24 +51,31 @@ export function ProjectDetails({ project }: { project: Project }) {
             ))}
           </div>
 
-          <div>
-            <p className="links">
-              <strong>Links: </strong>
-            </p>
-            <div className="projectHeaderButtons">
-              {links.website && (
-                <a href={links.website} target="_blank" rel="noreferrer" className="projectButton">
-                  Website
-                </a>
-              )}
-              {links.github && (
-                <a href={links.github} target="_blank" rel="noreferrer" className="projectButton">
-                  Repository
-                </a>
-              )}
+          {hasLinks && (
+            <div>
+              <p className="links">
+                <strong>Links: </strong>
+              </p>
+              <div className="projectHeaderButtons">
+                {links.website && (
+                  <a
+                    href={links.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="projectButton"
+                  >
+                    Website
+                  </a>
+                )}
+                {links.github && (
+                  <a href={links.github} target="_blank" rel="noreferrer" className="projectButton">
+                    Repository
+                  </a>
+                )}
+              </div>
+              {project.note && <p>{project.note}</p>}
             </div>
-            {project.note && <p>{project.note}</p>}
-          </div>
+          )}
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import coffeeImage from '../assets/coffee14.png'
+import coffeeImage from '../assets/coffee.webp'
 import { FadeSection } from './FadeSection'
 
 export function AboutMe() {
