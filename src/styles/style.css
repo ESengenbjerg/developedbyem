@@ -154,6 +154,7 @@ nav {
   color: var(--header-color);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 600;
+  letter-spacing: 0.3px;
   white-space: nowrap;
 }
 
@@ -269,6 +270,10 @@ nav a.active {
 .heroText h1 {
   font-size: 3rem;
   margin-bottom: 1rem;
+  letter-spacing: 1.5px;
+  color: #dde1e7;
+  /* Optical alignment: at this size the E's built-in side bearing (~3px) makes it look indented. */
+  margin-left: -0.06em;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
 }
 
