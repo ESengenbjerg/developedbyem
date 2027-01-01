@@ -60,9 +60,9 @@ a {
   top: 0;
   left: 0;
   background:
-    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(124, 178, 240, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 95% 100%, rgba(var(--accent-rgb), 0.12), transparent 70%),
-    linear-gradient(180deg, #2d3440 0%, var(--bg) 60%);
+    radial-gradient(ellipse 80% 70% at 10% 0%, rgba(124, 178, 240, 0.24), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 95% 100%, rgba(var(--accent-rgb), 0.22), transparent 70%),
+    linear-gradient(180deg, #333b48 0%, var(--bg) 60%);
   z-index: -1;
 }
 
@@ -309,15 +309,15 @@ nav a.active {
   cursor: pointer;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease;
-  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.25);
+    background 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   position: relative;
   z-index: 5;
 }
 
 .btnCTA:hover {
   transform: scale(1.05);
-  box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.4);
+  background: var(--accent-color-hover);
 }
 
 /* TIMELINE & SKILLS */
