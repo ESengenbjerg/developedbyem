@@ -165,7 +165,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-left: 1.5rem;
+  margin-left: 2rem;
 }
 
 .languageToggle {
@@ -193,7 +193,7 @@ nav {
 nav .navRight {
   display: flex;
   justify-content: flex-end;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 nav a {
@@ -301,7 +301,7 @@ nav a.active {
   padding: 0.9rem 1.8rem;
   border-radius: 8px;
   border: none;
-  background: linear-gradient(135deg, var(--accent-color), #f7bd6a);
+  background: var(--accent-color);
   color: var(--on-accent);
   font-size: 1rem;
   font-weight: 600;
