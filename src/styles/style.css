@@ -41,6 +41,10 @@ h6 {
   color: var(--header-color);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg);
   margin: 0 auto;
@@ -90,7 +94,7 @@ main {
 #timeline,
 #skills,
 .typeOfProject {
-  margin-bottom: 12rem;
+  margin-bottom: 8rem;
 }
 
 #aboutMe {
@@ -725,4 +729,24 @@ button.hamburger {
 
 button.projectItem {
   padding: 0 0 0.2rem 0;
+}
+
+/* Users who turn off animations in their OS get instant fades and jumps instead of smooth scroll. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .fadeSection,
+  .heroFade {
+    opacity: 1;
+    transform: none;
+  }
 }
