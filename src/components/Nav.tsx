@@ -6,11 +6,11 @@ import { LanguageToggle } from './LanguageToggle'
 
 // Every section the navbar tracks, in page order (see useActiveSection).
 // Defined outside the component so the array is created once, not on every render.
-const SECTION_IDS = ['home', 'experience', 'education', 'projects', 'aboutMe', 'contactMe'] as const
+const SECTION_IDS = ['home', 'timeline', 'skills', 'projects', 'aboutMe', 'contactMe'] as const
 
 const links: { id: string; label: Localized }[] = [
-  { id: 'experience', label: { sv: 'Erfarenhet', en: 'Experience' } },
-  { id: 'education', label: { sv: 'Utbildning', en: 'Education' } },
+  { id: 'timeline', label: { sv: 'Bakgrund', en: 'Background' } },
+  { id: 'skills', label: { sv: 'Kompetenser', en: 'Skills' } },
   { id: 'projects', label: { sv: 'Projekt', en: 'Projects' } },
   { id: 'aboutMe', label: { sv: 'Om mig', en: 'About me' } },
   { id: 'contactMe', label: { sv: 'Kontakt', en: 'Contact' } },

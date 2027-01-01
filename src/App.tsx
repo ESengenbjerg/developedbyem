@@ -1,10 +1,10 @@
 import { AboutMe } from './components/AboutMe'
-import { Education } from './components/Education'
-import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Projects } from './components/Projects'
+import { Skills } from './components/Skills'
+import { Timeline } from './components/Timeline'
 
 export default function App() {
   return (
@@ -13,8 +13,8 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Experience />
-        <Education />
+        <Timeline />
+        <Skills />
         <Projects />
         <AboutMe />
       </main>

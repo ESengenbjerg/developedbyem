@@ -87,8 +87,8 @@ main {
 }
 
 #home,
-#experience,
-#education,
+#timeline,
+#skills,
 .typeOfProject {
   margin-bottom: 12rem;
 }
@@ -97,8 +97,8 @@ main {
   margin-bottom: 6rem;
 }
 
-#experience,
-#education,
+#timeline,
+#skills,
 #aboutMe,
 #projects {
   scroll-margin-top: 8rem;
@@ -319,42 +319,14 @@ nav a.active {
   box-shadow: 0 10px 28px rgba(var(--accent-rgb), 0.4);
 }
 
-/* EXPERIENCE & EDUCATION */
-/* auto-fit lets the cards drop to fewer columns on narrow screens without a media query. */
-.educationCards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.educationItem {
-  padding: 1.5rem;
-  border-radius: 10px;
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border);
-}
-
-.educationItem h3 {
-  margin-top: 0;
-}
-
-/* pre-line turns the \n in education.ts into line breaks, so one line can hold a label and its value. */
-.educationItem p {
-  white-space: pre-line;
-}
-
-.educationItem p + p {
-  margin-top: 0.8rem;
-}
-
+/* TIMELINE & SKILLS */
 .skillsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem 3rem;
 }
 
-.skillGroup h4 {
+.skillGroup h3 {
   margin: 0 0 0.6rem;
 }
 
@@ -367,45 +339,99 @@ nav a.active {
   padding: 0;
 }
 
-.educationItem h3,
-.experienceItem h3 {
+.timelineItem h3 {
   margin-bottom: 0.5rem;
 }
 
-.educationItem p,
-.experienceItem p {
+/* pre-line turns the \n in timeline.ts into line breaks, so one line can hold a label and its value. */
+.timelineItem p {
   margin: 0.2rem;
+  white-space: pre-line;
 }
 
-.experienceItem {
+.timelineItem p + p {
+  margin-top: 0.5rem;
+}
+
+.timelineItem {
   margin-bottom: 3.5rem;
 }
 
-.experienceItem:last-child {
+.timelineItem:last-child {
   margin-bottom: 0;
 }
 
-.experienceItem a {
-  color: var(--secondary-accent);
-  font-weight: 500;
+.timeline {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
 }
 
-.experienceItem a:hover {
+.timelineItem {
+  position: relative;
+  padding-left: 4rem;
+}
+
+/* The line runs from below this item's icon down to the next item's icon. */
+.timelineItem::before {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem - 1px);
+  top: 2.5rem;
+  bottom: -3.5rem;
+  width: 2px;
+  background: linear-gradient(rgba(var(--accent-rgb), 0.6), rgba(var(--accent-rgb), 0.1));
+}
+
+.timelineItem:last-child::before {
+  display: none;
+}
+
+.timelineIcon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+}
+
+/* stroke, not color: the global * rule would override color on the icon's inner shapes. */
+.timelineIcon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke: var(--accent-color);
+}
+
+.timelineItem h3 {
+  margin-top: 0.4rem;
+}
+
+.period {
+  color: var(--muted);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.timelineItem a {
+  color: var(--secondary-accent);
+  font-weight: 700;
+}
+
+.timelineItem a:hover {
   text-decoration: underline;
-}
-
-.educationLink {
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 0.15s ease,
-    opacity 0.15s ease;
-}
-
-.educationLink:hover {
-  transform: scale(1.05);
-  color: var(--secondary-accent);
 }
 
 .pill {
@@ -432,6 +458,9 @@ nav a.active {
 }
 .tools {
   --rgb: var(--tools-rgb);
+}
+.accent {
+  --rgb: var(--accent-rgb);
 }
 
 /* PROJECTS */

@@ -96,15 +96,15 @@
   }
 
   #home,
-  #experience,
-  #education,
+  #timeline,
+  #skills,
   .typeOfProject,
   #aboutMe {
     margin-bottom: 6rem;
   }
 
-  #experience,
-  #education,
+  #timeline,
+  #skills,
   #aboutMe,
   #projects {
     scroll-margin-top: 2rem;
@@ -136,18 +136,21 @@
     width: 100%;
   }
 
-  .educationItem h3,
-  .experienceItem h3 {
+  .timelineItem h3 {
     margin-bottom: 0;
   }
 
-  .educationItem p,
-  .experienceItem p {
+  .timelineItem p {
     margin: 0;
   }
 
-  .experienceItem {
+  .timelineItem {
     margin-bottom: 2rem;
+    padding-left: 3.25rem;
+  }
+
+  .timelineItem::before {
+    bottom: -2rem;
   }
 
   .skillsGrid {
