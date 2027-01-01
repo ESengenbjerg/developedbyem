@@ -1,26 +1,33 @@
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   main {
     margin-left: 5vw;
     margin-right: 5vw;
   }
 
-  #home,
-  #education,
-  .typeOfProject,
-  #aboutMe {
-    margin-bottom: 6rem;
+  footer {
+    padding-left: 5vw;
+    padding-right: 5vw;
   }
 
-  #education,
-  #aboutMe,
-  #projects {
-    scroll-margin-top: 2rem;
+  /* Desktop keeps the full nav: it shrinks to fit instead of switching to the phone menu. */
+  nav {
+    padding: 1rem 1.5rem;
   }
 
-  .whiteBox {
-    padding: 2rem;
+  nav .navRight {
+    gap: 1rem;
   }
 
+  nav a {
+    font-size: 1rem;
+  }
+
+  .navActions {
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 800px) {
   nav {
     flex-direction: row;
     justify-content: space-between;
@@ -30,6 +37,20 @@
   .hamburger {
     display: block;
     cursor: pointer;
+  }
+
+  /* Undo the compact desktop size from the 1100px block: the phone menu has room. */
+  nav a {
+    font-size: 1.2rem;
+  }
+
+  /* On phones the current section is shown with weight only, no underline. */
+  nav a.active::after {
+    display: none;
+  }
+
+  .navActions {
+    margin-left: 0;
   }
 
   .hamburger svg {
@@ -79,6 +100,25 @@
     transform: translateY(0);
   }
 
+  #home,
+  #experience,
+  #education,
+  .typeOfProject,
+  #aboutMe {
+    margin-bottom: 6rem;
+  }
+
+  #experience,
+  #education,
+  #aboutMe,
+  #projects {
+    scroll-margin-top: 2rem;
+  }
+
+  .whiteBox {
+    padding: 2rem;
+  }
+
   .heroText h1 {
     font-size: 2rem;
   }
@@ -101,26 +141,22 @@
     width: 100%;
   }
 
-  .educationContent {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .educationItem h3 {
+  .educationItem h3,
+  .experienceItem h3 {
     margin-bottom: 0;
   }
 
-  .educationItem p {
+  .educationItem p,
+  .experienceItem p {
     margin: 0;
   }
 
-  .educationItem {
+  .experienceItem {
     margin-bottom: 2rem;
   }
 
-  .educationRight {
-    justify-items: center;
+  .skillsGrid {
+    grid-template-columns: 1fr;
   }
 
   .projectDetails {

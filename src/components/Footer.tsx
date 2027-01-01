@@ -1,10 +1,15 @@
 import { GitHub, Linkedin, Mail } from 'react-feather'
+import { useLanguage, type Localized } from '../i18n/language'
+
+const heading: Localized = { sv: 'Kontakt', en: 'Contact' }
 
 export function Footer() {
+  const { lang } = useLanguage()
+
   return (
     <div id="contactMe">
       <footer>
-        <h3>Kontakt</h3>
+        <h3>{heading[lang]}</h3>
         <section className="contactMe">
           <article>
             <a href="mailto:emilie_sengenbjerg@hotmail.com">

@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import arrowIcon from '../assets/arrow.png'
 import { projects } from '../data/projects'
+import { useLanguage, type Localized } from '../i18n/language'
 import { FadeSection } from './FadeSection'
 import { ProjectDetails } from './ProjectDetails'
 
 // Must match the transition time on .fadeWrapper in style.css.
 const FADE_MS = 250
 
+const copy: Localized<{ heading: string; hint: string }> = {
+  sv: {
+    heading: 'Projekt',
+    hint: 'Ett urval av skol- och egna projekt. Välj ett projekt nedan för att läsa mer.',
+  },
+  en: {
+    heading: 'Projects',
+    hint: 'A curated selection of school and personal projects. Choose a project below to explore it.',
+  },
+}
+
 export function Projects() {
+  const { lang } = useLanguage()
+  const text = copy[lang]
   // Two pieces of state, so the switch can fade:
   // - selectedId updates immediately on click (highlights the tab)
   // - shownId updates after the fade-out (swaps the content)
@@ -37,13 +51,10 @@ export function Projects() {
     <div className="typeOfProject">
       <FadeSection id="projects">
         <h2>
-          <span className="emoji">💻</span> Projects
+          <span className="emoji">💻</span> {text.heading}
         </h2>
         <p className="projectHint">
-          <i>
-            A curated selection of school and personal projects. Choose a project below to explore
-            it.
-          </i>
+          <i>{text.hint}</i>
         </p>
 
         <article className="list">

@@ -1,19 +1,25 @@
 import { useState } from 'react'
 import { Menu } from 'react-feather'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useLanguage, type Localized } from '../i18n/language'
+import { LanguageToggle } from './LanguageToggle'
 
 // Every section the navbar tracks, in page order (see useActiveSection).
 // Defined outside the component so the array is created once, not on every render.
-const SECTION_IDS = ['home', 'education', 'projects', 'aboutMe', 'contactMe'] as const
+const SECTION_IDS = ['home', 'experience', 'education', 'projects', 'aboutMe', 'contactMe'] as const
 
-const links = [
-  { id: 'education', label: 'Utbildning' },
-  { id: 'projects', label: 'Projekt' },
-  { id: 'aboutMe', label: 'Om mig' },
-  { id: 'contactMe', label: 'Kontakt' },
+const links: { id: string; label: Localized }[] = [
+  { id: 'experience', label: { sv: 'Erfarenhet', en: 'Experience' } },
+  { id: 'education', label: { sv: 'Utbildning', en: 'Education' } },
+  { id: 'projects', label: { sv: 'Projekt', en: 'Projects' } },
+  { id: 'aboutMe', label: { sv: 'Om mig', en: 'About me' } },
+  { id: 'contactMe', label: { sv: 'Kontakt', en: 'Contact' } },
 ]
 
+const menuLabel: Localized = { sv: 'Meny', en: 'Menu' }
+
 export function Nav() {
+  const { lang } = useLanguage()
   const activeId = useActiveSection(SECTION_IDS)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -27,16 +33,6 @@ export function Nav() {
         </a>
       </div>
 
-      <button
-        type="button"
-        className="hamburger"
-        aria-label="Meny"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        <Menu />
-      </button>
-
       <div className={menuOpen ? 'navRight open' : 'navRight'}>
         {links.map((link) => (
           <a
@@ -45,9 +41,23 @@ export function Nav() {
             className={activeId === link.id ? 'active' : undefined}
             onClick={closeMenu}
           >
-            {link.label}
+            {link.label[lang]}
           </a>
         ))}
+      </div>
+
+      {/* Kept outside .navRight so the toggle stays visible when the mobile menu is closed. */}
+      <div className="navActions">
+        <LanguageToggle />
+        <button
+          type="button"
+          className="hamburger"
+          aria-label={menuLabel[lang]}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <Menu />
+        </button>
       </div>
     </nav>
   )

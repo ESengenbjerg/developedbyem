@@ -8,7 +8,7 @@ type Props = {
 
 export function TechPill({ techKey, as: Tag = 'div', className }: Props) {
   const tech = getTech(techKey)
-  const classes = ['pill', className, tech.category, tech.key].filter(Boolean).join(' ')
+  const classes = ['pill', className, tech.category].filter(Boolean).join(' ')
 
   return <Tag className={classes}>{tech.label}</Tag>
 }
