@@ -44,11 +44,6 @@
     font-size: 1.2rem;
   }
 
-  /* On phones the current section is shown with weight only, no underline. */
-  nav a.active::after {
-    display: none;
-  }
-
   .navActions {
     margin-left: 0;
   }
@@ -68,14 +63,14 @@
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
-    background: var(--whiteBox-bg);
+    background: var(--surface);
     position: absolute;
     top: 7vh;
     right: 0;
     width: 40vw;
     padding: 2rem 1.5rem;
-    border-left: 1px solid rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     backdrop-filter: blur(6px);
     pointer-events: none;
     z-index: -1;
@@ -115,7 +110,7 @@
     scroll-margin-top: 2rem;
   }
 
-  .whiteBox {
+  .panel {
     padding: 2rem;
   }
 

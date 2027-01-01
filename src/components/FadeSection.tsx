@@ -10,7 +10,7 @@ type Props = {
 export function FadeSection({ id, className, children }: Props) {
   const { ref, visible } = useFadeIn<HTMLElement>()
 
-  const classes = ['whiteBox', className, 'fadeSection', visible && 'visible']
+  const classes = ['panel', className, 'fadeSection', visible && 'visible']
     .filter(Boolean)
     .join(' ')
 

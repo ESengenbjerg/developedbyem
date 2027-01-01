@@ -41,7 +41,7 @@ export function Hero() {
 
   return (
     <section id="home">
-      <article className="whiteBox">
+      <article className="panel">
         <div className="heroContainer">
           <div className={`heroCircle heroFade${imageVisible ? ' visible' : ''}`}>
             <img src={profileImage} alt={text.imageAlt} />
