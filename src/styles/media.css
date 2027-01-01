@@ -128,8 +128,10 @@
     padding: 0;
   }
 
+  /* Capped so the photo doesn't fill the whole panel just below the breakpoint. */
   .heroCircle {
-    width: 100%;
+    width: min(70vw, 260px);
+    margin: 0 auto 1.5rem;
   }
 
   .heroText {
